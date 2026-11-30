@@ -40,7 +40,7 @@ const PROJETOS = [
     descricao: 'O app do dinheiro na tela inicial',
     pasta: 'C:\\Bot.ideias\\meu-dinheiro', repo: 'caioAprat/Meu_dinheiro', roda: 'GitHub Pages', publicar: 'git push' },
   { id: 'pedalada', nome: 'Pedalada do Delei', icone: '🚴', tipo: 'site', url: 'https://pedalada-do-delei.caiofelix0709.workers.dev/', marcador: 'Pedalada do Delei',
-    descricao: 'Ajuste de saldo de estoque no ERP (app da Delei, v5.2 no ar)',
+    descricao: 'Ajuste de saldo e inventário no ERP; aplicativo instalável',
     pasta: 'C:\\Pedalada_do_Delei', repo: 'caioAprat/Pedalada_do_Delei', roda: 'Cloudflare (pedalada-do-delei.caiofelix0709.workers.dev)', publicar: 'git push (o Cloudflare publica; subir VERSAO no index.html e no sw.js, ver o CLAUDE.md de lá)' },
   { id: 'atrasos', nome: 'Bot de atrasos', icone: '📦', tipo: 'batida', pausaProp: 'ATRASOS_PAUSA_ATE',
     agenda: { 1: '16:30', 2: '16:30', 3: '16:30', 4: '16:30', 5: '15:30' }, tolerancia: 45,
@@ -462,7 +462,7 @@ function estadoParaApp_() {
       return Object.assign({ id: p.id, nome: p.nome, icone: p.icone, descricao: p.descricao, cliente: !!p.cliente,
                              disp7: disponibilidade_(p.id, 7), disp30: disponibilidade_(p.id, 30), pausaAte: p.pausaProp ? prop_(p.pausaProp) : '' },
         e ? { status: e.status, detalhe: e.detalhe, desde: e.desde, verificadoEm: e.verificadoEm, semDadosDesde: e.semDadosDesde || null,
-              link: e.link || '', extra: e.extra || null, historico: (e.historico || []).slice(0, 5) }
+              link: p.id === 'pedalada' ? p.url + '?jarvis=' + Date.now() : (e.link || ''), extra: e.extra || null, historico: (e.historico || []).slice(0, 5) }
           : { status: 'config', detalhe: 'Ainda não conferido' });
     }),
     avisos: ler_('avisos', []).slice(0, 30),
