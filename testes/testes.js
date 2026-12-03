@@ -38,7 +38,7 @@ grupo('2. Conferência dos projetos');
   t('assistente ok, com o dinheiro junto', por('assistente').status === 'ok' && por('assistente').extra && por('assistente').extra.livre === -333, por('assistente'));
   t('painel no ar', por('painel').status === 'ok');
   t('Pedalada do Delei vigiada e no ar', por('pedalada') && por('pedalada').status === 'ok', por('pedalada'));
-  t('Pedalada abre no endereço oficial com atualização de cache', por('pedalada').link.startsWith('https://pedalada-do-delei.caiofelix0709.workers.dev/?jarvis=') && /\?jarvis=\d+$/.test(por('pedalada').link), por('pedalada').link);
+  t('Pedalada abre no endereço oficial com atualização de cache', por('pedalada').link.startsWith('https://caioaprat.github.io/Pedalada_do_Delei/?jarvis=') && /\?jarvis=\d+$/.test(por('pedalada').link), por('pedalada').link);
   t('Pedalada não anuncia uma versão antiga fixa', !/v5\.2/.test(por('pedalada').descricao) && /instalável/.test(por('pedalada').descricao), por('pedalada').descricao);
   t('Caçador aparece como pausado', por('cacador').status === 'pausado', por('cacador'));
   t('Gabinete: site do sistema no ar (sem dados do banco ainda)', por('gabinete').status === 'ok' && por('gabinete').detalhe === 'No ar', por('gabinete'));
